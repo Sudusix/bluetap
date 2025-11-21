@@ -1,0 +1,15 @@
+<h1>Tasks</h1>
+<div onclick="claim('join',500)">Join Channel +500</div>
+<div onclick="claim('tw',700)">Follow Twitter +700</div>
+<script src="api.js"></script>
+<script>
+let id=Telegram.WebApp.initDataUnsafe.user.id;
+async function claim(n,r){
+ let u=await getUser(id);
+ let t=JSON.parse(u.tasks||"{}");
+ if(t[n])return alert("Done!");
+ t[n]=true;
+ await updateUser(id,{coins:parseInt(u.coins)+r,tasks:JSON.stringify(t)});
+ alert("Reward added!");
+}
+</script>

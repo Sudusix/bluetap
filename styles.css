@@ -1,0 +1,9 @@
+body{margin:0;background:linear-gradient(180deg,#0A2E78,#00143A);font-family:Arial,sans-serif;color:white;text-align:center}
+.container{padding:20px}
+.title{margin-top:25px;font-size:32px;font-weight:bold}
+.balance-box{margin-top:20px;padding:20px;background:rgba(255,255,255,0.12);border-radius:20px}
+.tap-button{background:#1976FF;padding:65px;margin:40px auto;width:180px;border-radius:100%;font-size:32px}
+.tap-button:active{transform:scale(.9)}
+.energy-box{margin-top:10px;font-size:20px}
+.menu a{margin:12px;padding:12px 25px;background:rgba(255,255,255,.12);border-radius:12px;color:white;text-decoration:none}
+.boost{margin-top:20px;padding:12px 20px;background:gold;border-radius:12px;color:black;font-weight:bold;width:160px;margin-left:auto;margin-right:auto;cursor:pointer}

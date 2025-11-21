@@ -1,0 +1,9 @@
+<h2>Leaderboard</h2><div id=board></div>
+<script src="api.js"></script>
+<script>
+(async()=>{
+ const r=await fetch(API);const u=await r.json();
+ u.sort((a,b)=>b.coins-a.coins);
+ board.innerHTML=u.slice(0,50).map((v,i)=>`<p>${i+1}. ${v.username} — ${v.coins}</p>`).join('');
+})();
+</script>

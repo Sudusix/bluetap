@@ -1,0 +1,15 @@
+<h1>Daily Reward</h1>
+<button onclick="dailyReward()">Claim</button>
+<script src="api.js"></script>
+<script>
+let id=Telegram.WebApp.initDataUnsafe.user.id;
+async function dailyReward(){
+ let u=await getUser(id);
+ let t=new Date().toDateString();
+ if(u.last_claim===t)return alert("Already claimed!");
+ let s=parseInt(u.daily_streak||0)+1;
+ let r=200+(s*50);
+ await updateUser(id,{coins:parseInt(u.coins)+r,daily_streak:s,last_claim:t});
+ alert("Earned "+r);
+}
+</script>
